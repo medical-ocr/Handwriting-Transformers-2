@@ -162,10 +162,14 @@ class OCRLabelConverter(object):
         result = []
         for item in text:
             item = item.decode('utf-8', 'strict')
-            length.append(len(item))
+            encoded_len = 0
             for char in item:
+                if char not in self.dict:
+                    continue
                 index = self.dict[char]
                 result.append(index)
+                encoded_len += 1
+            length.append(encoded_len)
 
         text = result
         return (torch.IntTensor(text), torch.IntTensor(length))
@@ -256,10 +260,14 @@ class strLabelConverter(object):
         results = []
         for item in text:
             item = item.decode('utf-8', 'strict')
-            length.append(len(item))
+            encoded_len = 0
             for char in item:
+                if char not in self.dict:
+                    continue
                 index = self.dict[char]
                 result.append(index)
+                encoded_len += 1
+            length.append(encoded_len)
             results.append(result)
             result = []
 
