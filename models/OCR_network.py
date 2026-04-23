@@ -164,6 +164,9 @@ class OCRLabelConverter(object):
             item = item.decode('utf-8', 'strict')
             encoded_len = 0
             for char in item:
+                char = char.lower() if self._ignore_case else char
+                if not (char.isalnum() or char in '-.'):
+                    continue
                 if char not in self.dict:
                     continue
                 index = self.dict[char]
@@ -262,6 +265,9 @@ class strLabelConverter(object):
             item = item.decode('utf-8', 'strict')
             encoded_len = 0
             for char in item:
+                char = char.lower() if self._ignore_case else char
+                if not (char.isalnum() or char in '-.'):
+                    continue
                 if char not in self.dict:
                     continue
                 index = self.dict[char]
