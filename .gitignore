@@ -1,1 +1,5 @@
 .venv/
+__pycache__/
+results/
+files/
+my_styles/
